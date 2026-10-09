@@ -59,9 +59,10 @@ The failure prevents valid YouTube and YouTube Music URLs from being analyzed or
   - Evidence:
     - RED: `pnpm --filter backend test` failed with `ERR_MODULE_NOT_FOUND` before `ytdlpArgs.ts` existed.
     - GREEN: the same command passed all 5 cookie-argument tests before and after refactoring.
-    - `pnpm --filter backend typecheck` and `pnpm --filter backend build` reached the existing workspace prerequisite failure `TS2307: Cannot find module '@zownload/shared'` because shared declarations were not built.
+    - The first backend typecheck and build reached the workspace prerequisite failure `TS2307: Cannot find module '@zownload/shared'`; after `pnpm --filter @zownload/shared build`, both commands passed.
     - Both default and cookie-override Docker Compose configurations rendered successfully.
-    - Work-unit commit: `fix(backend): support yt-dlp cookie authentication`.
+    - Work-unit commit: `f9e381462aa1e77544c56770196e037e641120ce` (`fix(backend): support yt-dlp cookie authentication`).
+    - Native review assessment: high risk; review unavailable because committed-only STATUS required an intended-untracked selection but exposed no executable capture path for that selection.
 
 ## Delivery
 
@@ -78,4 +79,4 @@ The failure prevents valid YouTube and YouTube Music URLs from being analyzed or
 
 ## Next step
 
-Build `@zownload/shared` in a normal prepared workspace, then rerun backend typecheck and build; configure a real local Netscape cookie export only when authentication is needed.
+Configure a real local Netscape cookie export when authentication is needed, then retry the failing YouTube URL with the cookie Compose override. Native review remains pending until its intended-untracked selection block is resolved.
