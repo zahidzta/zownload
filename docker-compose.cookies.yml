@@ -1,0 +1,9 @@
+services:
+  backend:
+    environment:
+      YTDLP_COOKIES_FILE: /run/secrets/ytdlp/cookies.txt
+    volumes:
+      - type: bind
+        source: ${YTDLP_COOKIES_HOST_FILE:-./.secrets/youtube-cookies.txt}
+        target: /run/secrets/ytdlp/cookies.txt
+        read_only: true

@@ -2,6 +2,7 @@ import { spawn } from "node:child_process"
 import { mkdir, rm, stat } from "node:fs/promises"
 import path from "node:path"
 import { randomUUID } from "node:crypto"
+import { getYtDlpCookieArgs } from "./ytdlpArgs.js"
 
 
 const DOWNLOADS_DIR = process.env.DOWNLOADS_DIR ?? "/app/downloads"
@@ -68,6 +69,7 @@ export async function runDownload(
         args.push("--merge-output-format", "mp4");
     }
 
+    args.push(...getYtDlpCookieArgs());
     args.push("--", url);
 
     await new Promise<void>((resolve, reject) => {
