@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **Legacy Web Version — New Standalone App Available**
+>
+> This is an older web-based version of Zownload that requires running a server. A standalone application version (desktop, Android, and CLI) is now available and is **strongly recommended** over this version.
+>
+> Go to the new repository: [zownload_application](https://github.com/zahidzta/zownload_application)
+
 <p align="center">
   <img src="./docs/zownload_banner.png" alt="Zownload Banner" width="100%"/>
 </p>
