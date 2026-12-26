@@ -6,6 +6,7 @@ import type {
     SingleMediaResult,
     TargetFormat,
 } from "@zownload/shared";
+import { getYtDlpCookieArgs } from "./ytdlpArgs.js";
 
 const YTDlpWrap: typeof YTDlpWrapImport = (YTDlpWrapImport as any).default ?? YTDlpWrapImport
 const ytDlpBinary = process.env.YTDLP_PATH ?? "yt-dlp";
@@ -287,6 +288,7 @@ export async function analyzeUrl(url: string, format: TargetFormat): Promise<Ana
         args.push("--impersonate", "chrome-110");
     }
 
+    args.push(...getYtDlpCookieArgs());
     args.push("--", url);
 
     const raw = await ytDlpWrap.execPromise(args);

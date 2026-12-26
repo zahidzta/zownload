@@ -61,10 +61,37 @@ The easiest way to run Zownload is using Docker. You do not need Node.js install
    
    To stop the background containers, use this command:
 
+    ```bash
+    docker compose stop
+    ```
+    *(To stop and completely remove the containers and network, you can use `docker compose down` instead).*
+
+### Optional YouTube cookie authentication
+
+If YouTube asks yt-dlp to sign in to confirm you are not a bot, you can give the backend a cookie file without changing the default Docker setup:
+
+1. Create `.secrets/` and export your signed-in YouTube cookies to `.secrets/youtube-cookies.txt` with a trusted browser export tool. The file **must use Mozilla/Netscape cookies.txt format**.
+2. Restrict access to the file where supported:
+
    ```bash
-   docker compose stop
+   chmod 600 .secrets/youtube-cookies.txt
    ```
-   *(To stop and completely remove the containers and network, you can use `docker compose down` instead).*
+
+3. Optionally point the override at another absolute host path:
+
+   ```bash
+   export YTDLP_COOKIES_HOST_FILE="$PWD/.secrets/youtube-cookies.txt"
+   ```
+
+4. Start Docker Compose with the opt-in override:
+
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.cookies.yml up --build -d
+   ```
+
+The override mounts the file read-only and configures yt-dlp to read it inside the backend container. Cookie files are account credentials: never bake them into an image, commit them, or print their contents in logs. Rotate or delete the exported file when it is no longer needed.
+
+Docker cannot normally use a host browser profile with `--cookies-from-browser`: browser profiles and their credential stores are outside the container and may depend on the host keyring. Export a Netscape-format cookie file instead of mounting the full browser profile.
 
 ## Remote Deployment
 
